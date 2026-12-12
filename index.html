@@ -21,7 +21,7 @@ body::before{
   border:.7vmin dashed var(--red);border-radius:3vmin;opacity:.85;pointer-events:none
 }
 .top{font-size:3.2vmin;letter-spacing:.35em;text-transform:uppercase;color:var(--dim)}
-.title{font-size:7vmin;font-style:italic;font-weight:700;margin:1vmin 0 0;letter-spacing:.02em}
+.title{font-size:6vmin;font-style:italic;font-weight:700;margin:1vmin 0 0;letter-spacing:.02em}
 .days{
   font-size:36vmin;line-height:1;font-weight:700;margin:1vmin 0;
   font-variant-numeric:tabular-nums;text-shadow:0 .6vmin 0 var(--deep),0 1.2vmin 3vmin rgba(0,0,0,.35)
@@ -36,7 +36,7 @@ body::before{
 </head>
 <body>
 <div class="top" id="top"></div>
-<div class="title">Waiting for Baseball</div>
+<div class="title" id="title">Days Since the Lockout Began</div>
 <div class="days" id="days">0</div>
 <div class="unit" id="unit">days</div>
 <div class="clock" id="clock"></div>
@@ -104,7 +104,8 @@ function tick() {
   const h = Math.floor(diff % 864e5 / 36e5);
   const m = Math.floor(diff % 36e5 / 6e4);
   const s = Math.floor(diff % 6e4 / 1e3);
-  $('top').textContent = END ? 'The MLB lockout lasted' : 'MLB lockout: day count';
+  $('top').textContent = 'MLB Lockout';
+  $('title').textContent = END ? 'Days the Lockout Lasted' : 'Days Since the Lockout Began';
   $('days').textContent = d;
   $('unit').textContent = d === 1 ? 'day' : 'days';
   $('clock').textContent = pad(h) + ':' + pad(m) + ':' + pad(s);
