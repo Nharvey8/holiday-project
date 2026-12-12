@@ -117,6 +117,14 @@ tick();
 setInterval(tick, 1000);
 check();
 setInterval(check, CHECK_MS);
+
+// Pick up new versions of this page: every 3 hours, reload only if the site is reachable
+setInterval(async () => {
+  try {
+    const r = await fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' });
+    if (r.ok) location.reload();
+  } catch (e) { /* offline: stay on the current page */ }
+}, 3 * 60 * 60 * 1000);
 </script>
 </body>
 </html>
