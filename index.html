@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lockout Counter</title>
+<title>Lockout Counter / ロックアウトカウンター</title>
 <style>
 :root{--blue:#005a9c;--deep:#003a68;--white:#ffffff;--red:#ef3e42;--dim:#bcd7ec}
 *{box-sizing:border-box}
@@ -11,7 +11,7 @@ html,body{height:100%;margin:0}
 body{
   background:radial-gradient(ellipse at 50% 40%,var(--blue) 0%,var(--deep) 100%);
   color:var(--white);
-  font-family:Georgia,"Times New Roman",serif;
+  font-family:Georgia,"Times New Roman","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Sans CJK JP",serif;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;padding:2vmin;cursor:none;overflow:hidden;position:relative
 }
@@ -30,17 +30,22 @@ body::before{
   display:inline-block;font-size:5vmin;letter-spacing:.3em;text-transform:uppercase;
   background:var(--red);color:var(--white);padding:.6vmin 3vmin .6vmin 3.3vmin;border-radius:1vmin
 }
+.jp{font-style:normal;letter-spacing:.05em;opacity:.92}
+.title .jp{display:block;font-size:.62em;margin-top:.6vmin;font-weight:600}
+.top .jp{margin-left:1.4em}
+.unit .jp{margin-left:.8em;letter-spacing:.15em}
+.foot .jp{display:block;margin-top:.6vmin}
 .clock{font-size:6.5vmin;margin-top:3.5vmin;font-variant-numeric:tabular-nums;letter-spacing:.08em}
 .foot{margin-top:3.5vmin;font-size:3.4vmin;color:var(--dim);font-style:italic}
 </style>
 </head>
 <body>
 <div class="top" id="top"></div>
-<div class="title" id="title">Days Since the Lockout Began</div>
+<div class="title"><span id="title">Days Since the Lockout Began</span><span class="jp" id="titlejp">ロックアウト開始からの日数</span></div>
 <div class="days" id="days">0</div>
-<div class="unit" id="unit">days</div>
+<div class="unit"><span id="unit">days</span><span class="jp" id="unitjp">日</span></div>
 <div class="clock" id="clock"></div>
-<div class="foot" id="foot"></div>
+<div class="foot"><span id="foot"></span><span class="jp" id="footjp"></span></div>
 <script>
 // Lockout began 12:01 a.m. ET on Dec 2, 2026
 const START = Date.parse('2026-12-02T00:01:00-05:00');
@@ -104,14 +109,18 @@ function tick() {
   const h = Math.floor(diff % 864e5 / 36e5);
   const m = Math.floor(diff % 36e5 / 6e4);
   const s = Math.floor(diff % 6e4 / 1e3);
-  $('top').textContent = 'MLB Lockout';
+  $('top').innerHTML = 'MLB Lockout<span class="jp">MLBロックアウト</span>';
   $('title').textContent = END ? 'Days the Lockout Lasted' : 'Days Since the Lockout Began';
+  $('titlejp').textContent = END ? 'ロックアウトが続いた日数' : 'ロックアウト開始からの日数';
   $('days').textContent = d;
   $('unit').textContent = d === 1 ? 'day' : 'days';
+  $('unitjp').textContent = '日';
   $('clock').textContent = pad(h) + ':' + pad(m) + ':' + pad(s);
   const left = Math.ceil((OPENING - Date.now()) / 864e5);
   $('foot').textContent = END ? 'Play ball! Go Dodgers!' :
     (left > 0 ? left + ' days until Opening Day (March 24)' : 'Go Dodgers!');
+  $('footjp').textContent = END ? 'プレイボール！ゴー・ドジャース！' :
+    (left > 0 ? '開幕（3月24日）まであと' + left + '日' : 'ゴー・ドジャース！');
 }
 tick();
 setInterval(tick, 1000);
